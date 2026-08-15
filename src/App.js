@@ -39,6 +39,7 @@ function App() {
               <input
                 type="text"
                 className="input"
+                id="input"
                 placeholder="Enter URL"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
