@@ -11,7 +11,7 @@ function App() {
   const handleSubmit = async (e) => {
     clearTimeout();
     e.preventDefault();
-    const response = await fetch("http://localhost:5000/", {
+    const response = await fetch("https://url-shortner-mauve-tau.vercel.app/api/", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
