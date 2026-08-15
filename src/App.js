@@ -48,7 +48,7 @@ function App() {
               <button type="submit" className="btn">Shorten URL</button>
             </form>
 
-            <div>Shortened URL: {shortUrl}</div>
+            <div>Shortened URL: <a href={`https://localhost:5000/${shortUrl}`} id="anchor" target="__blank">{shortUrl?`https://localhost:5000/${shortUrl}`:""}</a></div>
             <div style={{display:`${error?"block":"none"}`,}}>Error: {error}</div>
           </div>
         }
