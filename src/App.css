@@ -1,7 +1,31 @@
+
 .container{
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   height: 100vh;
+  background: #ffefe1;
+}
+.btn{
+  outline: none;
+  box-shadow: none;
+  border: 1px solid gray;
+  margin: 30px;
+  padding: 10px 15px;
+  border-radius: 10px;
+}
+.input{
+  outline: none;
+  box-shadow: none;
+  border: none;
+  border-radius: 8px;
+  padding: 15px 30px;
+  background: #ece9e3b6;
+  appearance: none;
+}
+
+.btn:hover{
+  cursor: pointer;
+  transform: scale(.95);
 }

@@ -11,7 +11,7 @@ const RedirectPage = () => {
   }, [shortUrl]);
 
   return (
-    <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100vh" }}>
+    <div style={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100vh", backgroundColor:"#ffefe1" }}>
       <div>
         <p>Redirecting to original URL...</p>
       </div>

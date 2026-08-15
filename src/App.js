@@ -38,12 +38,13 @@ function App() {
             <form onSubmit={handleSubmit}>
               <input
                 type="text"
+                className="input"
                 placeholder="Enter URL"
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 required
               />
-              <button type="submit">Shorten URL</button>
+              <button type="submit" className="btn">Shorten URL</button>
             </form>
 
             <div>Shortened URL: {shortUrl}</div>
