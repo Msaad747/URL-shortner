@@ -5,7 +5,7 @@ const RedirectPage = () => {
   const { shortUrl } = useParams();
   useEffect(() => {
 
-      window.location.href = `http://localhost:5000/${shortUrl}`;
+      window.location.href = `https://url-shortner-mauve-tau.vercel.app/api/${shortUrl}`;
     
 
   }, [shortUrl]);
