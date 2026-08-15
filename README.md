@@ -1,1 +1,1 @@
-a Typical url-shortner.
+A Typical url-shortner.
