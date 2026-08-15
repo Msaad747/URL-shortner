@@ -21,10 +21,10 @@
 .input{
   outline: none;
   box-shadow: none;
-  border: none;
+  border: 1px solid #9b9994b6 ;
   border-radius: 8px;
   padding: 15px 30px;
-  background: #dbd9d4b6;
+  background: #bdbbb5b6;
   appearance: none;
 }
 

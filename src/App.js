@@ -48,7 +48,7 @@ function App() {
               <button type="submit" className="btn">Shorten URL</button>
             </form>
 
-            <div>Shortened URL: <a href={`https://localhost:5000/${shortUrl}`} id="anchor" target="__blank">{shortUrl?`https://localhost:5000/${shortUrl}`:""}</a></div>
+            <div>Shortened URL: <a href={`https://url-shortner-mauve-tau.vercel.app/api/${shortUrl}`} id="anchor" target="__blank">{shortUrl?`https://url-shortner-mauve-tau.vercel.app/api/${shortUrl}`:""}</a></div>
             <div style={{display:`${error?"block":"none"}`,}}>Error: {error}</div>
           </div>
         }
