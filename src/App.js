@@ -11,7 +11,7 @@ function App() {
   const handleSubmit = async (e) => {
     clearTimeout();
     e.preventDefault();
-    const response = await fetch("https://url-shortner-mauve-tau.vercel.app/api/", {
+    const response = await fetch("https://url-shortner-backend.netlify.app/api/", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -48,7 +48,7 @@ function App() {
               <button type="submit" className="btn">Shorten URL</button>
             </form>
 
-            <div>Shortened URL: <a href={`https://url-shortner-mauve-tau.vercel.app/api/${shortUrl}`} id="anchor" target="__blank">{shortUrl?`https://url-shortner-mauve-tau.vercel.app/api/${shortUrl}`:""}</a></div>
+            <div>Shortened URL: <a href={`https://url-shortner-backend.netlify.app/api/${shortUrl}`} id="anchor" target="__blank">{shortUrl?`https://url-shortner-backend.netlify.app/api/${shortUrl}`:""}</a></div>
             <div style={{display:`${error?"block":"none"}`,}}>Error: {error}</div>
           </div>
         }
