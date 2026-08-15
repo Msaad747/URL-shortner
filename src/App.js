@@ -1,24 +1,59 @@
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import RedirectPage from "./RedirectPage";
+import { useState } from "react";
+import { Route, Routes } from "react-router-dom";
 
 function App() {
+  const [url, setUrl] = useState("");
+  const [shortUrl, setShortUrl] = useState("");
+  const [error, setError] = useState(null);
+
+  const handleSubmit = async (e) => {
+    clearTimeout();
+    e.preventDefault();
+    const response = await fetch("http://localhost:5000/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ org_URL: url }),
+    });
+    const data = await response.json();
+    if (data.error) {
+      setError(data.error);
+      setTimeout(() => {
+        setError(null);
+      }, 3000);
+      return;
+    }
+    setShortUrl(data.short_URL);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Routes>
+      <Route
+        path="/"
+        element={
+          <div className="container">
+            <form onSubmit={handleSubmit}>
+              <input
+                type="text"
+                placeholder="Enter URL"
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                required
+              />
+              <button type="submit">Shorten URL</button>
+            </form>
+
+            <div>Shortened URL: {shortUrl}</div>
+            <div style={{display:`${error?"block":"none"}`,}}>Error: {error}</div>
+          </div>
+        }
+      />
+
+      <Route path="/:shortUrl" element={<RedirectPage />} />
+    </Routes>
   );
 }
 
